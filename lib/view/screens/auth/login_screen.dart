@@ -17,6 +17,13 @@ class _LoginScreenState extends State<LoginScreen> {
   bool isClick = false;
 
   @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
@@ -27,9 +34,9 @@ class _LoginScreenState extends State<LoginScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
+              AppColors.darkPurple,
               AppColors.primaryPurple,
               AppColors.lightPurple,
-              AppColors.darkPurple,
             ],
           ),
         ),
@@ -119,14 +126,13 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     await Future.delayed(const Duration(seconds: 2));
 
-                    if (mounted) {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const MainBottomNavScreen(),
-                        ),
-                      );
-                    }
+                    if (!context.mounted) return;
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const MainBottomNavScreen(),
+                      ),
+                    );
                   },
                   child: Container(
                     height: 52,

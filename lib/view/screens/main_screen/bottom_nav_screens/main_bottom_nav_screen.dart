@@ -27,21 +27,21 @@ class _MainBottomNavScreenState extends State<MainBottomNavScreen> {
       description: "Review ListView and Navigator",
       date: "Tue, 13 Oct",
       time: "6:30 PM",
-      status: "Done",
+      status: "Pending",
     ),
     StudySessionModel(
       title: "Calculus problem set",
       description: "Exercise 7.2, questions 1-10",
       date: "Wed, 14 Oct",
       time: "10:00 AM",
-      status: "Pending",
+      status: "Done",
     ),
     StudySessionModel(
       title: "Group project meeting",
       description: "Finalize slides with the team",
       date: "Thu, 15 Oct",
       time: "2:00 PM",
-      status: "Done",
+      status: "Pending",
     ),
   ];
 
@@ -56,11 +56,12 @@ class _MainBottomNavScreenState extends State<MainBottomNavScreen> {
   Widget build(BuildContext context) {
     final List<Widget> listOfScreens = [
       HomeScreen(sessionsList: sessionsList),
-      const ProfileScreen(),
+      ProfileScreen(sessionsList: sessionsList),
     ];
     return Scaffold(
       body: listOfScreens[_selectedIndex],
       floatingActionButton: FloatingActionButton(
+        shape: const CircleBorder(),
         backgroundColor: AppColors.orangeButton,
         onPressed: () async {
           final StudySessionModel? newSession = await showModalBottomSheet<StudySessionModel>(

@@ -171,11 +171,12 @@ class _AddSessionScreenState extends State<AddSessionScreen> {
                 Expanded(
                   child: InkWell(
                     onTap: _pickDate,
+                    borderRadius: BorderRadius.circular(25),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
                       decoration: BoxDecoration(
                         border: Border.all(color: AppColors.primaryPurple),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(25),
                       ),
                       child: Row(
                         children: [
@@ -194,11 +195,12 @@ class _AddSessionScreenState extends State<AddSessionScreen> {
                 Expanded(
                   child: InkWell(
                     onTap: _pickTime,
+                    borderRadius: BorderRadius.circular(25),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
                       decoration: BoxDecoration(
                         border: Border.all(color: AppColors.primaryPurple),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(25),
                       ),
                       child: Row(
                         children: [

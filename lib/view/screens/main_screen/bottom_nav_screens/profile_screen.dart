@@ -1,178 +1,108 @@
 import 'package:flutter/material.dart';
+import '../../../../model/study_session_model.dart';
 import '../../../../utils/app_colors.dart';
 import '../../auth/login_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  final List<StudySessionModel> sessionsList;
+
+  const ProfileScreen({super.key, required this.sessionsList});
 
   @override
   Widget build(BuildContext context) {
+    final int totalCount = sessionsList.length;
+    final int pendingCount = sessionsList.where((s) => s.status == "Pending").length;
+    final int doneCount = sessionsList.where((s) => s.status == "Done").length;
+    final int completionRate =
+        totalCount == 0 ? 0 : ((doneCount / totalCount) * 100).round();
+    final String nextSessionTitle = sessionsList
+            .where((s) => s.status == "Pending")
+            .map((s) => s.title)
+            .firstOrNull ??
+        "None";
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.only(top: 50, left: 20, right: 20, bottom: 30),
-              decoration: const BoxDecoration(
-                color: AppColors.primaryPurple,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(30),
-                  bottomRight: Radius.circular(30),
-                ),
-              ),
-              child: Column(
-                children: [
-                  Container(
-                    height: 70,
-                    width: 70,
-                    decoration: const BoxDecoration(
-                      color: AppColors.orangeButton,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Center(
-                      child: Text(
-                        "AB",
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
-                        ),
-                      ),
-                    ),
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.only(top: 55, left: 20, right: 20, bottom: 60),
+                  decoration: const BoxDecoration(
+                    color: AppColors.primaryPurple,
                   ),
-                  const SizedBox(height: 12),
-                  const Text(
-                    "Aqsa Basheer",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    "aqsa@studynest.app",
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 13,
-                    ),
-                  ),
-                  const SizedBox(height: 25),
-
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  child: Column(
                     children: [
                       Container(
-                        width: 95,
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        decoration: BoxDecoration(
-                          color: AppColors.pureWhite,
-                          borderRadius: BorderRadius.circular(16),
+                        height: 70,
+                        width: 70,
+                        decoration: const BoxDecoration(
+                          color: AppColors.orangeButton,
+                          shape: BoxShape.circle,
                         ),
-                        child: Column(
-                          children: const [
-                            Text(
-                              "4",
-                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        child: const Center(
+                          child: Text(
+                            "AB",
+                            style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black87,
                             ),
-                            SizedBox(height: 2),
-                            Text("Total", style: TextStyle(fontSize: 12, color: Colors.grey)),
-                          ],
+                          ),
                         ),
                       ),
-                      Container(
-                        width: 95,
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        decoration: BoxDecoration(
-                          color: AppColors.pureWhite,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Column(
-                          children: const [
-                            Text(
-                              "3",
-                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                            ),
-                            SizedBox(height: 2),
-                            Text("Pending", style: TextStyle(fontSize: 12, color: Colors.grey)),
-                          ],
+                      const SizedBox(height: 12),
+                      const Text(
+                        "Aqsa Basheer",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                      Container(
-                        width: 95,
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        decoration: BoxDecoration(
-                          color: AppColors.pureWhite,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Column(
-                          children: const [
-                            Text(
-                              "1",
-                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                            ),
-                            SizedBox(height: 2),
-                            Text("Done", style: TextStyle(fontSize: 12, color: Colors.grey)),
-                          ],
+                      const SizedBox(height: 4),
+                      const Text(
+                        "aqsa@studynest.app",
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 13,
                         ),
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+                Positioned(
+                  bottom: -30,
+                  left: 20,
+                  right: 20,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      _buildStatCard("$totalCount", "Total"),
+                      _buildStatCard("$pendingCount", "Pending"),
+                      _buildStatCard("$doneCount", "Done"),
+                    ],
+                  ),
+                ),
+              ],
             ),
 
+            const SizedBox(height: 45),
+
             Padding(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               child: Column(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: AppColors.pureWhite,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: const [
-                        Text("Next session", style: TextStyle(color: Colors.grey, fontSize: 14)),
-                        Text("Data Structures revision", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.black87)),
-                      ],
-                    ),
-                  ),
+                  _buildInfoRow("Next session", nextSessionTitle),
                   const SizedBox(height: 12),
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: AppColors.pureWhite,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: const [
-                        Text("Completion rate", style: TextStyle(color: Colors.grey, fontSize: 14)),
-                        Text("75%", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Colors.black87)),
-                      ],
-                    ),
-                  ),
+                  _buildInfoRow("Completion rate", "$completionRate%"),
                   const SizedBox(height: 12),
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: AppColors.pureWhite,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: const [
-                        Text("Member since", style: TextStyle(color: Colors.grey, fontSize: 14)),
-                        Text("Sep 2026", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Colors.black87)),
-                      ],
-                    ),
-                  ),
+                  _buildInfoRow("Member since", "Sep 2026"),
                   const SizedBox(height: 30),
 
                   SizedBox(
@@ -186,9 +116,10 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                       onPressed: () {
-                        Navigator.push(
+                        Navigator.pushAndRemoveUntil(
                           context,
                           MaterialPageRoute(builder: (context) => const LoginScreen()),
+                          (route) => false,
                         );
                       },
                       child: Row(
@@ -213,6 +144,69 @@ class ProfileScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildStatCard(String value, String label) {
+    return Container(
+      width: 105,
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      decoration: BoxDecoration(
+        color: AppColors.pureWhite,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.06),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 2),
+          Text(label, style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInfoRow(String label, String value) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.pureWhite,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(label, style: const TextStyle(color: Colors.grey, fontSize: 14)),
+          const SizedBox(width: 12),
+          Flexible(
+            child: Text(
+              value,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 13,
+                color: Colors.black87,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
