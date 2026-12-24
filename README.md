@@ -2,6 +2,12 @@
 
 A clean, modern Flutter application for planning and tracking study sessions. Built with a purple-and-orange design system, StudyNest helps students organize upcoming study sessions, monitor pending vs. completed work, and track their completion rate.
 
+## Screenshots
+
+| Login | Home | Add Session | Profile |
+| :---: | :---: | :---: | :---: |
+| <img src="screenshots/studynestlogin.JPG" width="200" alt="Login Screen" /> | <img src="screenshots/studynestHome.JPG" width="200" alt="Home Screen" /> | <img src="screenshots/studynestNewSession.JPG" width="200" alt="Add Session Modal" /> | <img src="screenshots/studynestProfile.JPG" width="200" alt="Profile Screen" /> |
+
 ## Features
 
 - **Authentication & Loading State**: Purple gradient login screen with email and password inputs, password visibility toggle, and an interactive `"Signing in..."` loading state.
